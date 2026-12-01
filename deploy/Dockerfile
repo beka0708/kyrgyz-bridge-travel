@@ -17,7 +17,7 @@ COPY backend/apps/ /app/backend/apps/
 RUN npm run build
 
 # --- 2. Python app ----------------------------------------------------------------
-FROM python:3.13-slim AS app
+FROM python:3.15-slim AS app
 COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
